@@ -1,6 +1,6 @@
 # MediaForge User Manual
 
-MediaForge 1.3.1 · November 2026
+MediaForge 1.4.0 · November 2026
 
 MediaForge is a video and audio editor for Windows. You import clips, arrange them on a
 timeline, improve the picture and sound, and export a finished file, all on your own computer.
@@ -320,6 +320,14 @@ under a podcast cover or over a music video.
 Clips with sound show their waveform on the timeline. Sound can come from video clips as well as
 audio clips.
 
+**Detach audio (split the sound from the video).** Select a video clip and click **Detach audio**
+in the Inspector's **Audio** section, or press **Ctrl+Shift+D** (it works on several selected
+clips at once). The sound moves to its own clip on an audio track, lined up exactly, with the same
+gain, fades and audio effects, and the video clip goes silent. Now you can trim, move, fade or
+delete the sound on its own, for example to let it start before the picture (a J-cut) or run on
+after it (an L-cut), or to replace it with music. One **Ctrl+Z** puts the sound back on the video
+clip.
+
 **Volume at three levels**, all shown in decibels (dB):
 
 - **Clip gain** in the Inspector's **Audio** section: one clip, up to +12 dB.
@@ -399,6 +407,15 @@ and press **Delete** to cut those words out of the video. The gap closes by itse
 stay visible but struck through, and **Ctrl+Z** brings them back. It's the quickest way to remove
 a fluffed sentence or a tangent.
 
+**Edit by goal.** Select a clip with speech and click **Edit by goal**. Say what you want:
+**Fit in** a number of seconds, **Remove filler words**, **Tighten pauses over** a length, and
+**Keep lines with** words that must stay. MediaForge proposes cuts from the transcript, each with
+its reason, such as "Pause 1.6 s → 0.3 s" or "Dropped to fit 0:45: repeats an earlier point".
+It cuts fillers and pauses first, then whole sentences that start over, repeat themselves or say
+the least. It never cuts the opening sentence, lines with your keep words, or lines under a named
+marker. The header shows the length before and after. Untick any cut you disagree with and click
+**Apply**; one **Ctrl+Z** undoes all of them.
+
 **Auto reframe.** For video clips: makes the clip fill the project's frame and follows the
 person in it, panning smoothly so they stay in view. Use it after switching a landscape video to
 a vertical or square format (see _Projects_). If nobody is found, it follows whatever moves. The
@@ -468,6 +485,21 @@ copy every minute. If the app or your computer crashes, the next start offers **
 changes?** with the time of the last autosave. Choose **Recover** to get your work back (then
 save it), or **Discard**. Autosave never overwrites your project file; only Save does.
 
+**History (time travel).** **View → History…** (Ctrl+H) lists earlier versions of a saved
+project: MediaForge keeps one every couple of minutes while you work, and one at each save. They
+are stored in a folder next to the project file (`<name>.history`). Drag the **Time travel**
+slider or click a version to see its timeline and what changed since, in plain words ("Trimmed
+'Beach' (0:00–0:04) → (0:00–0:03)"). **Restore this version** brings it all back, or tick single
+clips and **Bring back** just those. Both are one step you can undo.
+
+**Branches (alternative cuts).** The **⑂ Main** button in the timeline toolbar keeps alternative
+versions of the edit in one project, for example a long cut and a short one. **New branch from
+this cut…** copies the current edit; change it freely and switch back at any time from the same
+menu. **Compare with…** shows two branches side by side with their differences listed. **Merge
+into this branch…** brings over the changes from another branch: changes made on only one side
+come over automatically, and when both branches changed the same clip you choose which to keep.
+A merge is one step you can undo.
+
 **Missing media.** If media files were moved, renamed or deleted since the project was saved, a
 **Missing media** list appears when you open the project. Click **Locate…** next to a file and
 point to its new location; any other missing files in the same folder are found automatically.
@@ -509,6 +541,7 @@ while you're typing in a text field. The others don't, so they never get in the 
 | Delete or Backspace       | Delete selected clips (leave a gap)      |
 | Shift+Delete              | Ripple delete (close the gap)            |
 | M                         | Add marker at playhead                   |
+| Ctrl+Shift+D              | Detach audio from the selected video     |
 | Esc                       | Clear selection                          |
 | Ctrl+click or Shift+click | Add or remove a clip from the selection  |
 | Alt while dragging        | Move or trim without snapping            |
@@ -521,6 +554,7 @@ while you're typing in a text field. The others don't, so they never get in the 
 | Home / End                | Go to start / end                        |
 | + / −                     | Zoom timeline in / out                   |
 | Ctrl+scroll               | Zoom timeline at the pointer             |
+| Ctrl+H                    | Project history (time travel)            |
 | ? or F1                   | Show keyboard shortcuts                  |
 
 ## Troubleshooting
